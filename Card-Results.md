@@ -31,7 +31,9 @@ Cerebro's database is updated regularly to possess as much content as possible. 
 ![Spoiled Art](https://i.imgur.com/FaXUjtN.png)
 
 ## Interactions
-Card results feature buttons that can be used to interact with them in various ways. After a card result is returned, there is a 30-second timeout before the buttons vanish and the result becomes static. If any buttons are clicked, this timeout resets. Certain buttons will be present based on the features that a given card possesses, but regardless of the card's features, its result will always possess two buttons by default: `Toggle Art` and `Clear Buttons`. All of the possible buttons and their respective functionalities are outlined below.
+Card results feature buttons that can be used to interact with them in various ways. After a card result is returned, there is a 30-second timeout before the buttons vanish and the result becomes static. If any buttons are clicked, this timeout resets. Certain buttons will be present based on the features that a given card possesses, but regardless of the card's features, its result will always possess two buttons by default: `Toggle Art` and `Clear Buttons`. If a button is clicked by a user other than the user who initially queried for the result, they will not impact the result and will instead receive an ephemeral response indicating that they cannot interact with other users' queries.
+
+![Interaction Apology](https://i.imgur.com/1JJBcf5.png)
 
 ### Change Art
 ![Change Art](https://i.imgur.com/ccH3XtQ.png)
@@ -64,3 +66,11 @@ This button will always be present on card results. Clicking it will invert the 
 ![Toggle Rules](https://i.imgur.com/DlbugW7.png)
 
 This button will appear only if a card's textbox possesses any keywords or scheme icons. Clicking it will invert the state of the rules toggle — from disabled to enabled and vice versa. While the rules toggle is enabled, the contents of the result will be replaced with a list comprised of the name and description of each keyword or scheme icon present in the card's textbox — effectively replacing the reminder text that has been scrubbed from every card. The art toggle will always be disabled.
+
+### Unveil Secretly
+![Unveil Secretly](https://i.imgur.com/StiykPz.png)
+
+This button will appear only if a card has been marked as spoiled or incomplete. Clicking it will spawn a separate ephemeral message that only the user who clicked it can see. This newly-created message will be free of spoiler tags — meaning all of its contents will be visible without the need to click each spoiler tag individually. The status of the art and rules toggles will not change. **This is the only button that can be clicked by users other than the user who initially queried for the result** (as it doesn't impact the original message).
+
+![Secretly Unveiled Text](https://i.imgur.com/clmeqOF.png)
+![Secretly Unveiled Art](https://i.imgur.com/JCfJpBQ.png)
