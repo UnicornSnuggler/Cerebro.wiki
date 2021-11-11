@@ -25,7 +25,7 @@ The two commands described above can be executed using wrapper syntax. A query f
 Cerebro is designed to evaluate _all_ instances of the wrapper syntax it discovers. This means that multiple queries can be made within a single message. An example of this would be `{{Spider-Man}}'s hero deck is great. I'm convinced that {{Backflip}} is the best card in the game!` — a message that would be evaluated to execute two commands: `/card official name terms:Spider-Man` and `/card official name terms:Backflip`.
 
 # Spoilers and Incomplete Data
-Cerebro's database is updated regularly to possess as much content as possible. That data is sometimes pulled from pre-release news articles, leaks from early-access, and other forms of data that might otherwise be considered spoiler content or incomplete. When card is queried that contains spoiled, leaked, or incomplete content, its result contents will be wrapped with spoiler tags to prevent the loss of immersion for other users who might not want to have the surprise ruined for them until they're able to physically get their hands on those cards.
+Cerebro's database is updated regularly to possess as much content as possible. That data is sometimes pulled from pre-release news articles, leaks from early-access, and other sources that are not the physical cards themselves. When a card is queried that contains spoiled or incomplete data, its result contents will be wrapped with spoiler tags to prevent the loss of immersion for other users who might not want to have the surprise ruined for them until they're able to physically get their hands on those cards.
 
 ![Spoiled Text](https://i.imgur.com/mdLMB1Z.png)
 ![Spoiled Art](https://i.imgur.com/FaXUjtN.png)
