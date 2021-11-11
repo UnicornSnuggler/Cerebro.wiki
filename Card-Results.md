@@ -6,7 +6,7 @@ There are two application commands that allow users to query for card results:
 * `/card official name terms:[terms]`
 * `/card unofficial name terms:[terms]`
 
-When executed, these commands will query the database for official or unofficial cards — based on the provided flag — whose `Name` and/or `Subname` values match the provided `[terms]`. If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result which they intended to retrieve.
+When executed, these commands will query the database for official or unofficial cards — based on the provided flag — whose `Name` and/or `Subname` values match the provided `[terms]`. If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result which they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved. *
 
 ![Select Menu Collapsed](https://i.imgur.com/xiv5VkE.png)
 ![Select Menu Expanded](https://i.imgur.com/AK19vI2.png)
@@ -15,7 +15,46 @@ When a card result is returned — either as a result of a single match to the p
 
 ![Sample Card Result](https://i.imgur.com/GtKmoM0.png)
 
+\* _There is a known issue wherein making a selection from the menu will sometimes result in a failed interaction. If this happens, merely re-select the desired result until the interaction succeeds._
+
+![Failed Interaction](https://i.imgur.com/91eQYdx.png)
+
 ## Wrapper Syntax
 The two commands described above can be executed using wrapper syntax. A query for official cards by name can be accomplished by wrapping the query terms in two sets of curly brackets — i.e. `{{[terms]}}` — and a query for unofficial cards by name can be accomplished by wrapping the query terms in two sets of angle brackets — i.e. `<<[terms]>>`. By default, Cerebro evaluates all messages posted within channels in which it has visibility for instances of this wrapper syntax — meaning that the wrapper syntax can be used conversationally. An example of this would be `I just finished playing a game with {{Ms. Marvel}} and it was a lot of fun!` — a message that would be evaluated to execute the command `/card official name terms:Ms. Marvel`.
 
 Cerebro is designed to evaluate _all_ instances of the wrapper syntax it discovers. This means that multiple queries can be made within a single message. An example of this would be `{{Spider-Man}}'s hero deck is great. I'm convinced that {{Backflip}} is the best card in the game` — a message that would be evaluated to execute two commands: `/card official name terms:Spider-Man` and `/card official name terms:Backflip`.
+
+## Interactions
+Card results feature buttons that can be used to interact with them in various ways. After a card result is returned, there is a 30-second timeout before the buttons vanish and the result becomes static. If any buttons are clicked, this timeout resets. Certain buttons will be present based on the features that a given card possesses, but regardless of the card's features, its result will always possess two buttons by default: `Toggle Art` and `Clear Buttons`. All of the possible buttons and their respective functionalities are outlined below.
+
+### Change Art
+![Change Art](https://i.imgur.com/ccH3XtQ.png)
+
+This button will appear only if a card possesses various art styles. Clicking it will cycle the result link and its associated thumbnail or attachment through the various art styles that the card possesses. The status of the art and rules toggles will not change.
+
+### Clear Buttons
+![Clear Buttons](https://i.imgur.com/qeb5Vxi.png)
+
+This button will always be present on card results. Clicking it will bypass the timeout period and force all of the buttons to vanish, leaving the result static. If the user was browsing through a collection of cards at the time that this button was clicked, the most recent card they were viewing will be the result that persists once all of the buttons have vanished.
+
+### Flip Card
+![Flip Card](https://i.imgur.com/0KgNgmH.png)
+
+This button will appear only if a card possesses multiple faces or variations (as dictated by the card's pack identifier ending in an alphabetical character such as `01001A`). Clicking it will cycle the result to the opposite face or next variation in the list. All aspects of the result will change to portray the newly selected card. The status of the art toggle will not change, but the rules toggle will always be disabled.
+
+### Previous [Element] and Next [Element]
+![Previous Card and Next Card](https://i.imgur.com/y6q34to.png)
+![Previous Component and Next Component](https://i.imgur.com/VzmEK4G.png)
+![Previous Stage and Next Stage](https://i.imgur.com/c3lDoWF.png)
+
+This button will appear only if a card belongs to a group or if the user is actively browsing a collection of cards. Clicking either will navigate the user to the appropriate card in the group or collection. All aspects of the result will change to portray the newly selected card. The status of the art toggle will not change, but the rules toggle will always be disabled.
+
+### Toggle Art
+![Toggle Art](https://i.imgur.com/1iULFnW.png)
+
+This button will always be present on card results. Clicking it will invert the state of the art toggle — from disabled to enabled and vice versa. While the art toggle is enabled, all textual content from the result will be purged and only the card image will be shown. The rules toggle will always be disabled.
+
+### Toggle Rules
+![Toggle Rules](https://i.imgur.com/DlbugW7.png)
+
+This button will appear only if a card's textbox possesses any keywords or scheme icons. Clicking it will invert the state of the rules toggle — from disabled to enabled and vice versa. While the rules toggle is enabled, the contents of the result will be replaced with a list comprised of the name and description of each keyword or scheme icon present in the card's textbox — effectively replacing the reminder text that has been scrubbed from every card. The art toggle will always be disabled.
