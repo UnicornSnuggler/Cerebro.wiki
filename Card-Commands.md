@@ -1,12 +1,18 @@
 # Summary
 The application commands `/card official name terms:[terms]` and `/card unofficial name terms:[terms]` are used to query cards by name. The wrapper syntaxes `{{[terms]}}` and `<<[terms]>>` can be used as shorthands for the aforementioned application commands. If more than one result is found for the terms that are queried, a select menu will appear to allow the user to choose their intended card result. If a single result is found or after a selection is made, that card result will be returned with a variety of buttons that can be used to interact with the card result. After the interaction timeout is reached, these buttons will be removed and the card result will remain static within the channel in which it was queried.
 
+# Semantics
+Cerebro utilizes the following terminology for browse commands:
+* `official` — Any card that has been officially printed by Fantasy Flight Games.
+* `unofficial` — Any card that has been created by a member of the Marvel Champions community with no affiliation to Fantasy Flight Games.
+* `name` — Used interchangeably to refer to the `Name` or `Subname` (subtitle) of a card.
+
 # Querying
 There are two application commands that allow users to query for card results:
 * `/card official name terms:[terms]`
 * `/card unofficial name terms:[terms]`
 
-When executed, these commands will query the database for official or unofficial cards — based on the provided flag — whose `Name` and/or `Subname` values match the provided `[terms]`. If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result which they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved. *
+When executed, these commands will query the database for official or unofficial cards — based on the provided flag — whose name matches the provided `[terms]`. If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result which they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved. *
 
 ![Select Menu Collapsed](https://i.imgur.com/xiv5VkE.png)
 ![Select Menu Expanded](https://i.imgur.com/AK19vI2.png)
@@ -74,3 +80,12 @@ This button will appear only if a card has been marked as spoiled or incomplete.
 
 ![Secretly Unveiled Text](https://i.imgur.com/clmeqOF.png)
 ![Secretly Unveiled Art](https://i.imgur.com/JCfJpBQ.png)
+
+# Matching Hierarchy
+The matching of card names consists of anywhere from one to four separate passes through the database with the number of passes being dictated by the presence of matches at each step. Each pass is comprised of three different checks. This means that up to 12 points of verification can be made for a single query.
+
+## Types of Checks
+Within each pass, there are three different checks that are performed. For the following checks, consider the initial query `Star-Lord's Helmet`.
+1. "**Normalized**" — Any accented characters in the query or the database are converted to plain alphanumeric characters and then the entire string is converted to lowercase. All other special characters are left intact. The example above remains `star-lord's helmet`.
+2. "**Tokenized**" — Any character in the normalized strings that isn't a letter, a number, a hyphen, or whitespace is removed and the text is broken down at hyphens and whitespaces to create a series of tokens that can be compared. The example above becomes `star`, `lords`, and `helmet`.
+3. "**Stripped**" — Any character in the normalized strings that isn't a letter or a number is removed — including whitespace — leaving one big, smooshed-together jumble of letters and numbers. The example above becomes `starlordshelmet`.
