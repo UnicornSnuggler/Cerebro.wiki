@@ -4,9 +4,9 @@ The application commands `/browse official pack name:[name]`, `/browse official 
 # Semantics
 Cerebro utilizes the following terminology for browse commands:
 * `official` — Any collection that has been officially released by Fantasy Flight Games.
+* `unofficial` — Any collection that has been created by a member of the Marvel Champions community with no affiliation to Fantasy Flight Games.
 * `pack` — An official product or unofficial creation that is comprised of one or more sets and any number of cards that do not belong to a set, such as `Campaign Expansion`, `Hero Pack`, or `Scenario Pack`.
 * `set` — A named group of cards, such as `Hero Set`, `Modular Set`, `Nemesis Set`, or `Villain Set`.
-* `unofficial` — Any collection that has been created by a member of the Marvel Champions community with no affiliation to Fantasy Flight Games.
 
 # Querying
 There are four application commands that allow users to browse cards by their collection:
