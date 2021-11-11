@@ -2,7 +2,7 @@
 The application commands `/card official name terms:[terms]` and `/card unofficial name terms:[terms]` are used to query cards by name. The wrapper syntaxes `{{[terms]}}` and `<<[terms]>>` can be used as shorthands for the aforementioned application commands. If more than one result is found for the terms that are queried, a select menu will appear to allow the user to choose their intended card result. If a single result is found or after a selection is made, that card result will be returned with a variety of buttons that can be used to interact with the card result. After the interaction timeout is reached, these buttons will be removed and the card result will remain static within the channel in which it was queried.
 
 # Semantics
-Cerebro utilizes the following terminology for browse commands:
+Cerebro utilizes the following terminology for card commands:
 * `official` — Any card that has been officially printed by Fantasy Flight Games.
 * `unofficial` — Any card that has been created by a member of the Marvel Champions community with no affiliation to Fantasy Flight Games.
 * `name` — Used interchangeably to refer to the `Name` or `Subname` (subtitle) of a card.
