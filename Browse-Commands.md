@@ -15,4 +15,13 @@ There are four application commands that allow users to browse cards by their co
 * `/browse unofficial pack name:[name]`
 * `/browse unofficial set name:[name]`
 
-The `official`/`unofficial` flag denotes the origin of the collection being queried, the `pack`/`set` flag denotes the type of the collection being queried, and the `name` parameter specifies the name of the collection being queried.
+The `official`/`unofficial` flag denotes the origin of the collection being queried, the `pack`/`set` flag denotes the type of the collection being queried, and the `name` parameter specifies the name of the collection being queried. If a single matching collection is found, that collection will be returned immediately. If more than one matching collection is found, the user will be presented with a select menu that will allow them to choose the collection which they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a collection can no longer be retrieved.
+
+![Set Select Menu Collapsed](https://i.imgur.com/ulCgHcL.png)
+![Set Select Menu Expanded](https://i.imgur.com/rKo1G1N.png)
+
+When a collection is returned — either as a result of a single match to the provided query or because a selection was made from the select menu — it will look similar to the image below.
+
+![Sample Collection Result](https://i.imgur.com/rIyIgqB.png)
+
+Provided that there is more than one card in the queried collection, there will be two buttons present on the result — `Previous Card` and `Next Card`. These two buttons will allow the user to navigate between the cards in the collection — in alphanumeric order of their IDs. More information about the _other_ buttons that may be present on the initial card result can be found [here](https://github.com/UnicornSnuggler/Cerebro/wiki/Card-Commands#buttons).
