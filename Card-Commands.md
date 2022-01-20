@@ -1,21 +1,34 @@
 # Summary
-The application commands `/card official name terms:[terms]` and `/card unofficial name terms:[terms]` are used to query cards by name. The wrapper syntaxes `{{[terms]}}` and `<<[terms]>>` can be used as shorthands for the aforementioned application commands. If more than one result is found for the terms that are queried, a select menu will appear to allow the user to choose their intended card result. If a single result is found or after a selection is made, that card result will be returned with a variety of buttons that can be used to interact with the card result. After the interaction timeout is reached, these buttons will be removed and the card result will remain static within the channel in which it was queried.
+The application command `/card` is used to query Marvel Champions cards. The wrapper syntaxes `{{terms}}` and `<<terms>>` can be used as shorthands for the aforementioned application command. If more than one result is found for the terms that are queried, a select menu will appear to allow the user to choose their intended card result. If a single result is found or after a selection is made, that card result will be returned with a variety of buttons that can be used to interact with the card result. After the interaction timeout is reached, these buttons will be removed and the card result will remain static within the channel in which it was queried.
 
 # Semantics
 Cerebro utilizes the following terminology for card commands:
-* `official` — Any card that has been officially printed by Fantasy Flight Games.
-* `unofficial` — Any card that has been created by a member of the Marvel Champions community with no affiliation to Fantasy Flight Games.
-* `name` — Used interchangeably to refer to the `Name` or `Subname` (subtitle) of a card.
+* `aspect` — Conventionally used to refer to a card's literal aspect affiliation — `Aggression`, `Basic`, `Justice`, `Leadership`, or `Protection` — but can also include a card's status as a `Hero` card or an `Encounter` card.
+* `name` — Used interchangeably to refer to the `Name` (title) or `Subname` (subtitle) of a card.
+* `official` — Any card that has been officially printed by Fantasy Flight Games (FFG).
+* `origin` — A card's status as either official or unofficial.
+* `text` — Refers to the rules text printed in a card's textbox. This does *not* include a card's `Traits`, which are treated separately.
+* `unofficial` — Any card that has been created by a member of the Marvel Champions community with no affiliation to FFG.
 
 # Querying
-There are two application commands that allow users to query for card results:
-* `/card official name terms:[terms]`
-* `/card unofficial name terms:[terms]`
+There is one primary application command that allows users to query for card results:
+* `/card origin:[official|unofficial|all] [aspect] [cost] [name] [resource] [text] [traits] [type]`
 
-When executed, these commands will query the database for official or unofficial cards — based on the provided flag — whose name matches the provided `[terms]`. If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result which they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved. *
+When executed, this command will query the database for official cards, unofficial cards, or both — depending on the provided `origin` value — that comply with the provided filters. A query must have at least one of the optional filters, but there is no limit to how many can be used in conjunction with one another. Those filters are as follows:
+* `aspect:[aggression|basic|encounter|hero|justice|leadership|protection]` — Queries only for cards that are affiliated with the specified aspect.
+* `cost:[[user input]]` — Queries only for cards that have the specified cost. It's important to note that `Encounter` cards do not possess a `Cost` value and will thus be excluded from all queries possessing this filter.
+* `name:[[user input]]` — Queries only for cards with a matching name.
+* `resource:[energy|mental|physical|wild|none]` — Queries only for cards whose printed resources contain the specified resource type. It's important to note that `Encounter` cards do not possess a `Resource` value and will thus be excluded from all queries possessing this filter.
+* `text:[[user input]]` — Queries only for cards with matching text.
+* `traits:[[user input]]` — Queries only for cards whose traits contain all specified traits. The input for this filter can be a single trait — like `Spy` — or a comma-delimited list of traits — like `Aerial, Avenger`. It's important to note that when multiple traits are supplied to the query, it will search for cards that possess **all** of the provided traits, not just some of them.
+* `type:[ally|alter-ego|attachment|environment|event|hero|main scheme|minion|obligation|resource|side scheme|support|treachery|upgrade|villain]` — Queries only for cards of the specified type.
 
-![Select Menu Collapsed](https://i.imgur.com/xiv5VkE.png)
-![Select Menu Expanded](https://i.imgur.com/AK19vI2.png)
+Multiple filters in conjunction with one another possess an `AND` relationship rather than an `OR` relationship; the query `/card origin:all aspect:aggression type:ally` will return **only** `Allies` affiliated with the `Aggression` aspect.
+
+If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result that they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved. *
+
+![Select Menu Collapsed](https://i.imgur.com/4wHoPZR.png)
+![Select Menu Expanded](https://i.imgur.com/1vv6lxE.png)
 
 When a card result is returned — either as a result of a single match to the provided query or because a selection was made from the select menu — it will look similar to the image below.
 
@@ -26,9 +39,9 @@ When a card result is returned — either as a result of a single match to the p
 ![Failed Interaction](https://i.imgur.com/91eQYdx.png)
 
 # Wrapper Syntax
-The two commands described above can be executed using wrapper syntax. A query for official cards by name can be accomplished by wrapping the query terms in two sets of curly brackets — i.e. `{{[terms]}}` — and a query for unofficial cards by name can be accomplished by wrapping the query terms in two sets of angle brackets — i.e. `<<[terms]>>`. By default, Cerebro evaluates all messages posted within channels in which it has visibility for instances of this wrapper syntax — meaning that the wrapper syntax can be used conversationally. An example of this would be `I just finished playing a game with {{Ms. Marvel}} and it was a lot of fun!` — a message that would be evaluated to execute the command `/card official name terms:Ms. Marvel`.
+The command described above can be executed using wrapper syntax. A query for official cards by name can be accomplished by wrapping the query terms in two sets of curly brackets — i.e. `{{terms}}` — and a query for unofficial cards by name can be accomplished by wrapping the query terms in two sets of angle brackets — i.e. `<<terms>>`. By default, Cerebro evaluates all messages posted within channels in which it has visibility for instances of this wrapper syntax — meaning that the wrapper syntax can be used conversationally. An example of this would be `I just finished playing a game with {{Ms. Marvel}} and it was a lot of fun!` — a message that would be evaluated to execute the command `/card origin:official name:Ms. Marvel`.
 
-Cerebro is designed to evaluate _all_ instances of the wrapper syntax it discovers. This means that multiple queries can be made within a single message. An example of this would be `{{Spider-Man}}'s hero deck is great. I'm convinced that {{Backflip}} is the best card in the game!` — a message that would be evaluated to execute two commands: `/card official name terms:Spider-Man` and `/card official name terms:Backflip`.
+Cerebro is designed to evaluate _all_ instances of the wrapper syntax it discovers. This means that multiple queries can be made within a single message. An example of this would be `{{Spider-Man}}'s hero deck is great. I'm convinced that {{Backflip}} is the best card in the game!` — a message that would be evaluated to execute two commands: `/card origin:official name:Spider-Man` and `/card origin:official name:Backflip`.
 
 # Spoilers and Incomplete Data
 Cerebro's database is updated regularly to possess as much content as possible. That data is sometimes pulled from pre-release news articles, leaks from early-access, and other sources that are not the physical cards themselves. When a card is queried that contains spoiled or incomplete data, its result contents will be wrapped with spoiler tags to prevent the loss of immersion for other users who might not want to have the surprise ruined for them until they're able to physically get their hands on those cards.
@@ -40,6 +53,16 @@ Cerebro's database is updated regularly to possess as much content as possible. 
 Card results feature buttons that can be used to interact with them in various ways. After a card result is returned, there is a 30-second timeout before the buttons vanish and the result becomes static. If any buttons are clicked, this timeout resets. Certain buttons will be present based on the features that a given card possesses, but regardless of the card's features, its result will always possess two buttons by default: `Toggle Art` and `Clear Buttons`. If a button is clicked by a user other than the user who initially queried for the result, they will not impact the result and will instead receive an ephemeral response indicating that they cannot interact with other users' queries.
 
 ![Interaction Apology](https://i.imgur.com/1JJBcf5.png)
+
+## Browse Results
+![Browse Results](https://i.imgur.com/KrlEMPq.png)
+
+This button will appear when a query returns multiple results and a select menu is presented for the selection of a particular result. Clicking it will transition the user into a browsing state where **all** of the queried results can be navigated.
+
+## Cancel Selection
+![Cancel Selection](https://i.imgur.com/4nyYjSd.png)
+
+This button will appear when a query returns multiple results and a select menu is presented for the selection of a particular result. Clicking it will cancel the selection, circumventing the interaction timeout and clearing the select menu.
 
 ## Change Art
 ![Change Art](https://i.imgur.com/ccH3XtQ.png)
