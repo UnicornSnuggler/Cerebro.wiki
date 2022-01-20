@@ -25,7 +25,7 @@ When executed, this command will query the database for official cards, unoffici
 
 Multiple filters in conjunction with one another possess an `AND` relationship rather than an `OR` relationship; the query `/card origin:all aspect:aggression type:ally` will return **only** `Allies` affiliated with the `Aggression` aspect.
 
-If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result that they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved. *
+If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result that they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved.
 
 ![Select Menu Collapsed](https://i.imgur.com/4wHoPZR.png)
 ![Select Menu Expanded](https://i.imgur.com/1vv6lxE.png)
