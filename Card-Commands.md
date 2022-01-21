@@ -4,6 +4,7 @@ The application command `/card` is used to query Marvel Champions cards. The wra
 # Semantics
 Cerebro utilizes the following terminology for card commands:
 * `aspect` — Conventionally used to refer to a card's literal aspect affiliation — `Aggression`, `Basic`, `Justice`, `Leadership`, or `Protection` — but can also include a card's status as a `Hero` card or an `Encounter` card.
+* `author` — The creator of a given piece of unofficial content.
 * `name` — Used interchangeably to refer to the `Name` (title) or `Subname` (subtitle) of a card.
 * `official` — Any card that has been officially printed by Fantasy Flight Games (FFG).
 * `origin` — A card's status as either official or unofficial.
@@ -16,6 +17,7 @@ There is one primary application command that allows users to query for card res
 
 When executed, this command will query the database for official cards, unofficial cards, or both — depending on the provided `origin` value — that comply with the provided filters. A query must have at least one of the optional filters, but there is no limit to how many can be used in conjunction with one another. Those filters are as follows:
 * `aspect:[aggression|basic|encounter|hero|justice|leadership|protection]` — Queries only for cards that are affiliated with the specified aspect.
+* `author:@[[username]]` — Queries only for cards that are authored by the specified user. It's important to note that `Official` cards do not possess an `Author` value and will thus be excluded from all queries possessing this filter.
 * `cost:[[user input]]` — Queries only for cards that have the specified cost. It's important to note that `Encounter` cards do not possess a `Cost` value and will thus be excluded from all queries possessing this filter.
 * `name:[[user input]]` — Queries only for cards with a matching name.
 * `resource:[energy|mental|physical|wild|none]` — Queries only for cards whose printed resources contain the specified resource type. It's important to note that `Encounter` cards do not possess a `Resource` value and will thus be excluded from all queries possessing this filter.
