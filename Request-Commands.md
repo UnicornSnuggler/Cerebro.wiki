@@ -32,6 +32,10 @@ When a request has been submitted, the user will be presented with a submission 
 
 ![Request Submission Notification](https://i.imgur.com/6XL7A57.png)
 
+Additionally, all moderators will receive a direct message notification regarding the user's submission. This ensures that moderators can review the request in a timely manner without needing to regularly check the backlog.
+
+![Moderator Submission Notification](https://i.imgur.com/YWXh2Cy.png)
+
 After a user has submitted a request, they will be unable to submit another request of the same type until one of two conditions has been met:
 * A moderator has approved their request.
 * 24 hours have elapsed since their previous submission.
@@ -48,4 +52,41 @@ If a user's request is banished, they will be unable to submit any future reques
 There is one command that is used to list submitted requests:
 * `/request list type:[all|data|feature] scope:[all|personal]`
 
-The `type` flag denotes which kind of request should be listed and the `scope` flag denotes whether all requests should be listed or just those submitted by the user invoking the command.
+The `type` flag denotes which kind of request should be listed and the `scope` flag denotes whether all requests should be listed or just those submitted by the user invoking the command. When listing requests with the `scope` flag set to `personal`, users will only be able to see their own submitted requests. When listing requests with the `scope` flag set to `all`, users will be able to see their own requests as well as other users' requests — provided that those requests are `Approved` or `In Progress`.
+
+![Request List](https://i.imgur.com/3XjIDVF.png)
+
+# Reviewing Requests
+There is one command that is used to review submitted requests:
+* `/request review id:[[user input]]`
+
+The `id` flag denotes the ID designation of a given request — as viewed in the submission notification or in the request list. The underlying matching logic is capable of handling partial matches, so not every character in the ID designation _needs_ to be used here, but to avoid matching with multiple requests, users should use as many characters as possible to granularize their input.
+
+Whether a user is a moderator or not will dictate the kinds of interactions available to them when reviewing a request.
+
+## Reviewing Requests as a User
+![Review Request — User (Owner)](https://i.imgur.com/v2c4tmR.png)
+When a user reviews their own request, they will be presented with the option to delete that request only if it is marked with one of the following statuses:
+* `Pending Review`
+* `Approved`
+* `Complete`
+
+Requests cannot be deleted when they are `In Progress` because the work is already underway for those requests, nor can they be deleted when they are `Denied` or `Banished` for punitive reasons. If a request is marked with one of these ineligible statuses, it will simply not be accompanied by any interactive components. Similarly, when a user reviews a request that they did not submit, they will not have the option to delete it.
+
+## Reviewing Requests as a Moderator
+![Review Request — Moderator](https://i.imgur.com/iTOoQ0f.png)
+
+When a moderator reviews a request, they will be presented with a series of buttons that can be used to change the status of that request.
+* `Approve` — Marks the request as `Approved`. Does not require confirmation or additional reasoning.
+* `Deny` — Marks the request as `Denied`. Requires confirmation and additional reasoning. Can be canceled once initiated.
+* `Banish` — Marks the request as `Banished`. Requires confirmation and additional reasoning. Can be canceled once initiated.
+
+Requests that are marked as `Approved` immediately transition to the backlog and become viewable by users with the `/request list` command. Requests that are marked as `Denied` or `Banished` will be neglected from the backlog and remain unviewable by users with the `/request list` command. `Banished` requests carry additional weight in that they prevent the submitting user from making any further requests in the future. This status should be reserved only for requests that are spam or that contain inappropriate, insensitive, or otherwise unsavory content to prevent the submitting users from abusing the request system in the future.
+
+When a moderator changes the status of a request, the submitting user will receive a direct message notification regarding the status update.
+
+![Status Update Notification — User](https://i.imgur.com/QBUg6e0.png)
+
+Additionally, all other moderators receive a direct message notification conveying the updating moderator's action. This is for the purposes of accountability and transparency — to maintain checks and balances as well as avoid multiple moderators attempting to moderate the same request at the same time.
+
+![Status Update Notification — Other Moderators](https://i.imgur.com/cYqP7xt.png)
