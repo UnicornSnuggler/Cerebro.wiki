@@ -86,10 +86,22 @@ When a moderator reviews a request, they will be presented with a series of butt
 
 Requests that are marked as `Approved` immediately transition to the backlog and become viewable by users with the `/request list` command. Requests that are marked as `Denied` or `Banished` will be neglected from the backlog and remain unviewable by users with the `/request list` command. `Banished` requests carry additional weight in that they prevent the submitting user from making any further requests in the future. This status should be reserved only for requests that are spam or that contain inappropriate, insensitive, or otherwise unsavory content to prevent the submitting users from abusing the request system in the future.
 
-When a moderator changes the status of a request, the submitting user will receive a direct message notification regarding the status update.
+If a moderator chooses to deny or banish a request, they will first receive a confirmation message that will require them to affirm their intention.
+
+![Request Deny Confirmation](https://i.imgur.com/Lv2cloX.png)
+
+Upon affirming their intention, the moderator will then have to provide reasoning for their decision. The reasoning provided will be reflected on the request when the user who submitted it reviews it.
+
+![Request Deny Reasoning Input](https://i.imgur.com/QfORzeA.png)
+
+When a moderator changes the status of a request, they will receive a success notification.
+
+![Status Update Notification — Updating Moderator](https://i.imgur.com/rjV6OQj.png)
+
+Additionally, the user who submitted the request will receive a direct message notification regarding the status update.
 
 ![Status Update Notification — User](https://i.imgur.com/QBUg6e0.png)
 
-Additionally, all other moderators receive a direct message notification conveying the updating moderator's action. This is for the purposes of accountability and transparency — to maintain checks and balances as well as avoid multiple moderators attempting to moderate the same request at the same time.
+Finally, all other moderators receive a direct message notification conveying the updating moderator's action. This is for the purposes of accountability and transparency — to maintain checks and balances as well as avoid multiple moderators attempting to moderate the same request at the same time.
 
 ![Status Update Notification — Other Moderators](https://i.imgur.com/cYqP7xt.png)
