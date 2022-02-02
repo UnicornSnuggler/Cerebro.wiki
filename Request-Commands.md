@@ -33,8 +33,8 @@ When a request has been submitted, the user will be presented with a submission 
 ![Request Submission Notification](https://i.imgur.com/6XL7A57.png)
 
 After a user has submitted a request, they will be unable to submit another request of the same type until one of two conditions has been met:
-* 24 hours has elapsed since their previous submission.
-* A moderator approves their request.
+* A moderator has approved their request.
+* 24 hours have elapsed since their previous submission.
 
 If a user attempts to submit another request of the same type prior to either of those conditions being met, they will receive an appropriate notification in response.
 
@@ -43,3 +43,9 @@ If a user attempts to submit another request of the same type prior to either of
 If a user's request is banished, they will be unable to submit any future requests unless they appeal their banishment to the moderators. If they attempt to submit another request after a previous request has been banished, they will receive an appropriate notification in response.
 
 ![Request Banished Response](https://i.imgur.com/spKb245.png)
+
+# Listing Requests
+There is one command that is used to list submitted requests:
+* `/request list type:[all|data|feature] scope:[all|personal]`
+
+The `type` flag denotes which kind of request should be listed and the `scope` flag denotes whether all requests should be listed or just those submitted by the user invoking the command.
