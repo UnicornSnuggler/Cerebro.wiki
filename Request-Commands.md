@@ -66,12 +66,15 @@ Whether a user is a moderator or not will dictate the kinds of interactions avai
 
 ## Reviewing Requests as a User
 ![Review Request — User (Owner)](https://i.imgur.com/v2c4tmR.png)
+
 When a user reviews their own request, they will be presented with the option to delete that request only if it is marked with one of the following statuses:
 * `Pending Review`
 * `Approved`
 * `Complete`
 
 Requests cannot be deleted when they are `In Progress` because the work is already underway for those requests, nor can they be deleted when they are `Denied` or `Banished` for punitive reasons. If a request is marked with one of these ineligible statuses, it will simply not be accompanied by any interactive components. Similarly, when a user reviews a request that they did not submit, they will not have the option to delete it.
+
+![Review Request — User (Not Owner)](https://i.imgur.com/hmAZvW9.png)
 
 ## Reviewing Requests as a Moderator
 ![Review Request — Moderator](https://i.imgur.com/iTOoQ0f.png)
