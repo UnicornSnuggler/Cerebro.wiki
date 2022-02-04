@@ -3,7 +3,6 @@ The application commands `/danger-room challenge`, `/danger-room hero`, `/danger
 
 # Semantics
 Cerebro utilizes the following terminology for request commands:
-* `glitch` — A special quirk with a very low probability of generating whenever a request is made.
 * `mission` — A combat encounter featuring one or more villains and a pre-defined number of modular sets.
 * `official` — Any card that has been officially printed by Fantasy Flight Games (FFG).
 * `unofficial` — Any card that has been created by a member of the Marvel Champions community with no affiliation to FFG.
