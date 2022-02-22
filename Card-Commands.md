@@ -29,12 +29,12 @@ Multiple filters in conjunction with one another possess an `AND` relationship r
 
 If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result that they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved.
 
-![Select Menu Collapsed](https://i.imgur.com/4wHoPZR.png)
-![Select Menu Expanded](https://i.imgur.com/1vv6lxE.png)
+![Select Menu Collapsed](https://i.imgur.com/b2HLIZN.png)
+![Select Menu Expanded](https://i.imgur.com/S0fNdXC.png)
 
 When a card result is returned — either as a result of a single match to the provided query or because a selection was made from the select menu — it will look similar to the image below.
 
-![Sample Card Result](https://i.imgur.com/GtKmoM0.png)
+![Sample Card Result](https://i.imgur.com/nPwtfZp.png)
 
 \* _There is a known issue wherein making a selection from the menu will sometimes result in a failed interaction. If this happens, merely re-select the desired result until the interaction succeeds._
 
@@ -43,13 +43,19 @@ When a card result is returned — either as a result of a single match to the p
 # Wrapper Syntax
 The command described above can be executed using wrapper syntax. A query for official cards by name can be accomplished by wrapping the query terms in two sets of curly brackets — i.e. `{{terms}}` — and a query for unofficial cards by name can be accomplished by wrapping the query terms in two sets of angle brackets — i.e. `<<terms>>`. By default, Cerebro evaluates all messages posted within channels in which it has visibility for instances of this wrapper syntax — meaning that the wrapper syntax can be used conversationally. An example of this would be `I just finished playing a game with {{Ms. Marvel}} and it was a lot of fun!` — a message that would be evaluated to execute the command `/card origin:official name:Ms. Marvel`.
 
-Cerebro is designed to evaluate _all_ instances of the wrapper syntax it discovers. This means that multiple queries can be made within a single message. An example of this would be `{{Spider-Man}}'s hero deck is great. I'm convinced that {{Backflip}} is the best card in the game!` — a message that would be evaluated to execute two commands: `/card origin:official name:Spider-Man` and `/card origin:official name:Backflip`.
+Cerebro is designed to evaluate _all_ instances of the wrapper syntax it discovers. This means that multiple queries can be made within a single message. An example of this would be `{{Spider-Man}}'s hero deck is great. I'm convinced that {{Backflip}} is the best card in the game!` — a message that would be evaluated to execute two commands: `/card origin:official name:Spider-Man` and `/card origin:official name:Backflip`. When multiple wrapper queries are made, the querying user will be prompted to return the results either separately or together.
+
+![Multi-Query Prompt](https://i.imgur.com/BzkOQa5.png)
+
+If the querying user chooses to return the results separately, conventional querying logic will apply and each query will result in either a single card's output or a select menu to choose the intended card, all at once in the corresponding channel. If the querying user chooses to return the results together, a subroutine will be initiated in which each query will be executed, one at a time, and if multiple results are found, a select menu will appear. In this subroutine, select menus will be devoid of the `Browse Results` button, since the underlying logic is composing a stitched image.
+
+![Multi-Query Card Selection](https://i.imgur.com/8pTuTgq.png)
 
 # Spoilers and Incomplete Data
 Cerebro's database is updated regularly to possess as much content as possible. That data is sometimes pulled from pre-release news articles, leaks from early-access, and other sources that are not the physical cards themselves. When a card is queried that contains spoiled or incomplete data, its result contents will be wrapped with spoiler tags to prevent the loss of immersion for other users who might not want to have the surprise ruined for them until they're able to physically get their hands on those cards.
 
-![Spoiled Text](https://i.imgur.com/mdLMB1Z.png)
 ![Spoiled Art](https://i.imgur.com/FaXUjtN.png)
+![Spoiled Text](https://i.imgur.com/mdLMB1Z.png)
 
 # Buttons
 Card results feature buttons that can be used to interact with them in various ways. After a card result is returned, there is a 30-second timeout before the buttons vanish and the result becomes static. If any buttons are clicked, this timeout resets. Certain buttons will be present based on the features that a given card possesses, but regardless of the card's features, its result will always possess two buttons by default: `Toggle Art` and `Clear Buttons`. If a button is clicked by a user other than the user who initially queried for the result, they will not impact the result and will instead receive an ephemeral response indicating that they cannot interact with other users' queries.
@@ -87,6 +93,14 @@ This button will appear only if a card possesses multiple faces or variations (a
 ![Previous Stage and Next Stage](https://i.imgur.com/c3lDoWF.png)
 
 This button will appear only if a card belongs to a group or if the user is actively browsing a collection of cards. Clicking either will navigate the user to the appropriate card in the group or collection. All aspects of the result will change to portray the newly selected card. The status of the art toggle will not change, but the rules toggle will always be disabled.
+
+## Show All
+![Show All](https://i.imgur.com/mtQqvej.png)
+
+This button will appear only when a query is made that retrieves multiple cards. Clicking it will result in a single message with one or more image attachments containing all of the query results stitched together. This subroutine bypasses all other response logic — meaning there won't be any buttons on the message with which to interact with the results.
+
+![Multi-Card Output (Single Row)](https://i.imgur.com/58G5KAn.png)
+![Multi-Card Output (Multiple Rows)](https://i.imgur.com/MZPCzhE.png)
 
 ## Toggle Art
 ![Toggle Art](https://i.imgur.com/1iULFnW.png)
