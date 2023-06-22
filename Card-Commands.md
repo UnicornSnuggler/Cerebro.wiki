@@ -3,8 +3,8 @@ The application command `/card` is used to query Marvel Champions cards. The wra
 
 # Semantics
 Cerebro utilizes the following terminology for card commands:
-* `aspect` — Conventionally used to refer to a card's literal aspect affiliation — `Aggression`, `Basic`, `Justice`, `Leadership`, or `Protection` — but can also include a card's status as a `Hero` card or an `Encounter` card.
 * `author` — The creator of a given piece of unofficial content.
+* `classification` — Conventionally used to refer to a card's aspect affiliation — `Aggression`, `Basic`, `Justice`, `Leadership`, or `Protection` — but can also include a card's status as a `Hero` card or an `Encounter` card.
 * `name` — Used interchangeably to refer to the `Name` (title) or `Subname` (subtitle) of a card.
 * `official` — Any card that has been officially printed by Fantasy Flight Games (FFG).
 * `origin` — A card's status as either official or unofficial.
@@ -13,11 +13,11 @@ Cerebro utilizes the following terminology for card commands:
 
 # Querying
 There is one primary application command that allows users to query for card results:
-* `/card origin:[official|unofficial|all] [aspect] [cost] [name] [resource] [text] [traits] [type]`
+* `/card origin:[official|unofficial|all] [classification] [cost] [name] [resource] [text] [traits] [type]`
 
 When executed, this command will query the database for official cards, unofficial cards, or both — depending on the provided `origin` value — that comply with the provided filters. A query must have at least one of the optional filters, but there is no limit to how many can be used in conjunction with one another. Those filters are as follows:
-* `aspect:[aggression|basic|encounter|hero|justice|leadership|protection]` — Queries only for cards that are affiliated with the specified aspect.
 * `author:@username` — Queries only for cards that are authored by the specified user. It's important to note that `Official` cards do not possess an `Author` value and will thus be excluded from all queries possessing this filter.
+* `classification:[aggression|aspect|basic|encounter|hero|justice|leadership|protection|player]` — Queries only for cards that are affiliated with the specified aspect if `aggression`, `basic`, `justice`, `leadership`, or `protection` is chosen. `aspect` queries only for non-hero player cards, `hero` queries only for non-aspect player cards, and `player` queries only for all player cards, hero and aspect alike. `encounter`, inversely, queries only for non-player cards.
 * `cost:[[user input]]` — Queries only for cards that have the specified cost. It's important to note that `Encounter` cards do not possess a `Cost` value and will thus be excluded from all queries possessing this filter.
 * `name:[[user input]]` — Queries only for cards with a matching name.
 * `resource:[energy|mental|physical|wild|none]` — Queries only for cards whose printed resources contain the specified resource type. It's important to note that `Encounter` cards do not possess a `Resource` value and will thus be excluded from all queries possessing this filter.
@@ -25,7 +25,7 @@ When executed, this command will query the database for official cards, unoffici
 * `traits:[[user input]]` — Queries only for cards whose traits contain all specified traits. The input for this filter can be a single trait — like `Spy` — or a comma-delimited list of traits — like `Aerial, Avenger`. It's important to note that when multiple traits are supplied to the query, it will search for cards that possess **all** of the provided traits, not just some of them.
 * `type:[ally|alter-ego|attachment|environment|event|hero|main scheme|minion|obligation|resource|side scheme|support|treachery|upgrade|villain]` — Queries only for cards of the specified type.
 
-Multiple filters in conjunction with one another possess an `AND` relationship rather than an `OR` relationship; the query `/card origin:all aspect:aggression type:ally` will return **only** `Allies` affiliated with the `Aggression` aspect.
+Multiple filters in conjunction with one another possess an `AND` relationship rather than an `OR` relationship; the query `/card origin:all classification:aggression type:ally` will return **only** `Allies` affiliated with the `Aggression` aspect.
 
 If a single matching card is found, that card result will be returned immediately. If more than one matching card is found, the user will be presented with a select menu that will allow them to choose the card result that they intended to retrieve. After a select menu is displayed, there is a 45-second timeout before it vanishes and a card result can no longer be retrieved.
 
