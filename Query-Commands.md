@@ -36,6 +36,17 @@ Multiple filters can be linked together in ways that create more advanced querie
 # Filter Grouping
 Each of the comparators is powerful in their own right, but they can also be coupled with `(` and `)` as a means of grouping multiple filters together. In doing so, one can create dynamic combinations of affirmative and negative filter chains and fully flesh out the granularity of their queries.
 
+# Validation
+The following rules and stipulations apply for all queries being made with the `/query` command:
+1. All filters must be either verbose or shorthand, followed by a colon, followed by the value enclosed in quotation marks. Example: `filter:"Value"`
+2. All filters must be preceded by nothing, `(`, `&`, `|`, or `-`.
+3. All filters must be followed by nothing, `)`, `&`, or `|`.
+4. All `(` must have a corresponding `)` in an appropriate place within the query.
+5. All `(` must be preceded by nothing, `(`, `&`, `|`, or `-`.
+6. All `)` must be followed by nothing, `)`, `&`, or `|`.
+
+A debugging feature is available for users to validate their queries against the above stipulations. This functionality is activated by setting the `validate` flag to `True`. When this flag is set, the query will be processed and parsed for validity, and the user will receive a message in response telling them what, if anything, is amiss with their query. This functionality is actively being worked on for the sake of more useful error messages.
+
 # Examples
 Listed below are some example queries written out in query syntax, paired with explanations regarding what those queries are attempting to achieve.
 
@@ -45,5 +56,3 @@ Listed below are some example queries written out in query syntax, paired with e
 | `(classification:"Leadership" \| classification:"Protection") & (traits:"Defender" \| traits:"Spy")` | Returns all Leadership and Protection cards that have either the ***Defender*** or ***Spy*** traits. |
 | `classification:"'Pool" & -(type:"Ally" \| type:"Player Side Scheme")` | Returns all 'Pool cards that aren't Allies or Player Side Schemes. |
 | `name:"Spider" & -traits:"WebWarrior" & (((classification:"Basic" \| classification:"Justice") & type:"Ally") \| type:"Hero")` | Returns all cards that are either a Hero, Basic Ally, or Justice Ally that have "Spider" in their name and do **not** possess the ***Web-Warrior*** trait. |
-
-
